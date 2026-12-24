@@ -1,0 +1,54 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() {
+	// your code goes here
+    int t;
+    cin>>t;
+    
+    while(t--){
+        int n, k, a, b;
+        cin>>n>>k>>a>>b;
+        
+        vector<vector<long long>> v(n+1, vector<long long>(2, 0));
+        
+        for(int i=1;i<=n;i++){
+            int a1, a2;
+            cin>>a1>>a2;
+            
+            v[i][0] = a1;
+            v[i][1] = a2;
+        }
+        
+        long long direct = abs(v[a][0] - v[b][0]) + abs(v[a][1] - v[b][1]);
+        
+        if(k == 0){
+            cout<<direct<<endl;
+        }
+    
+        else {
+            long long min1 = 1e18;
+            
+            for(int i=1;i<=k;i++){
+                long long d = abs(v[i][0] - v[a][0]) + abs(v[i][1] - v[a][1]);
+                
+                if(d < min1){
+                    min1 = min(min1, d);
+                }
+            }
+            
+            long long min2 = 1e18;
+            
+            for(int i=1;i<=k;i++){
+                long long d = abs(v[i][0] - v[b][0]) + abs(v[i][1] - v[b][1]);
+                
+                if(d < min2){
+                    min2 = min(min2, d);
+                }
+            }
+            
+            cout<<min(min1 + min2, direct)<<endl;
+            
+        }
+    }
+}

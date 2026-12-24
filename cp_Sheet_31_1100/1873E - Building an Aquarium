@@ -1,0 +1,69 @@
+#include <bits/stdc++.h>
+using namespace std;
+    
+long long find(vector<long long> &h, long long mid){
+    long long ans = 0;
+    
+    int n = h.size();
+    
+    for(int i=0;i<n;i++){
+        ans += max(0LL, mid - h[i]);
+    }
+    
+    return ans;
+}
+
+int main() {
+	// your code goes here
+    int t;
+    cin>>t;
+    
+    while(t--){
+        int n;
+        long long x;
+        
+        cin>>n;
+        cin>>x;
+        
+        vector<long long> hieght(n);
+        
+        for(int i=0;i<n;i++){
+            cin>>hieght[i];
+        }
+        
+        // vector<int> maxL(n);
+        // vector<int> maxR(n);
+        
+        // maxL[0] = hieght[0];
+        // maxR[n-1] = hieght[n-1];
+        
+        // for(int i=1;i<n;i++){
+        //     maxL[i] = max(maxL[i-1], hieght[i]);
+        // }
+        
+        // for(int i=n-2;i>=0;i--){
+        //     maxR[i] = max(maxR[i+1], hieght[i]);
+        // }
+        
+        
+        long long low = 1;
+        long long high = 1e9 + x;
+        
+        while(low <= high){
+            long long mid = low + (high - low)/2;
+            
+            
+            long long water = find(hieght, mid);
+            
+            if(water <= x){
+                low = mid + 1;
+            }
+            
+            else high = mid - 1;
+            
+        }
+        
+        cout<<high<<endl;
+        
+    }
+}
