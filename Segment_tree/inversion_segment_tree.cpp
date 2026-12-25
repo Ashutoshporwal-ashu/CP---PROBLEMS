@@ -40,8 +40,8 @@ private:
 
         int mid = (l + r)/2;
 
-        int  left = query(idx, l, mid, ql, qr);
-        int right = query(idx, mid+1, r, ql, qr);
+        int left = query(2*idx+1, l, mid, ql, qr);
+        int right = query(2*idx+2, mid+1, r, ql, qr);
 
         return left + right;
     }
