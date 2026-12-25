@@ -80,6 +80,8 @@ public:
         n = input.size();
         arr = input;
 
+        segment.resize(4*n);
+
         if(n > 0){
             build(0, 0, n-1);
         }
